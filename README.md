@@ -1,59 +1,37 @@
-# AQuintana
+# Pizzería A Quintana — Web App (Angular + Firebase)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+Aplicación web móvil-first para **Pizzería A Quintana** (Rúa da Canteira, 19, Ordes, A Coruña), desarrollada como proyecto de portafolio con Angular (Standalone Components, Signals, Reactive Forms y Router) y persistencia/autenticación en la nube mediante Firebase.
 
-## Development server
+## Características principales
 
-To start a local development server, run:
+- **Inicio (`/`):** portada con identidad de marca, animación escalonada, mascota, acceso rápido a WhatsApp, reserva de mesa y menú hamburguesa con acceso discreto al panel del dueño.
+- **La Carta (`/carta`):** catálogo de 19 pizzas (con precios *Individual* y *Familiar*), bebidas, filtros por categoría/subcategoría, búsqueda, control de cantidades, ocultación automática de productos pausados y barra flotante de pedido.
+- **Ubicación (`/ubicacion`):** información del local en Ordes y flujos de contacto.
+- **Pedidos y reservas por WhatsApp:** generación de mensajes estructurados desde carrito y modal de reservas con validación reactiva.
+- **Panel de administración protegido (`/admin` y `/admin/login`):**
+  - Autenticación con **Firebase Auth** (correo y contraseña).
+  - Protección de rutas con guard funcional (`CanActivateFn`).
+  - Edición de precios y disponibilidad (*Disponible / Pausada*) por pestañas (*Pizzas* / *Bebidas*).
+  - Borrador local con **Deshacer**, **Guardar** y sincronización en tiempo real vía **Firestore** (`onSnapshot`).
 
-```bash
-ng serve
-```
+## Stack técnico
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Frontend:** Angular (Standalone Components, Signals, Reactive Forms, Router)
+- **Backend / BaaS:** Firebase Authentication & Cloud Firestore
+- **Estilos:** CSS modular con variables de tema y diseño responsive enfocado en móvil
 
-## Code scaffolding
+## Estructura del proyecto (resumen)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `src/app/firebase.config.ts` — Inicialización de Firebase (`auth` y `db`).
+- `src/app/models/producto.model.ts` — Modelo de productos, precios y disponibilidad.
+- `src/app/services/menu.service.ts` — Estado reactivo del menú y sincronización con Firestore.
+- `src/app/guards/auth.guard.ts` — Guardia de ruta basada en sesión de Firebase Auth.
+- `src/app/pages/admin-login/` — Acceso del administrador.
+- `src/app/pages/admin-panel/` — Panel de edición de precios y disponibilidad.
+- `src/app/pages/home/`, `carta/`, `ubicacion/` — Vistas públicas.
 
-```bash
-ng generate component component-name
-```
+## Puesta en marcha en local
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Instalar dependencias:
+   ```bash
+   npm install

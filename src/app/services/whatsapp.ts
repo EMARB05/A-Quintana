@@ -33,7 +33,7 @@ export class WhatsappService {
     const totalFormateado = payload.total.toFixed(2).replace('.', ',');
 
     const mensaje = [
-      'Hola A Quintana 👋, quiero hacer este pedido:',
+      'Hola A Quintana 👋🏼, quiero hacer este pedido:',
       '',
       '🍕 *PEDIDO*',
       ...lineas,

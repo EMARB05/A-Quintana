@@ -1,0 +1,105 @@
+<div class="admin-screen">
+  <header class="admin-header">
+    <div class="admin-top">
+      <div>
+        <span class="badge-admin">Modo Dueño</span>
+        <h1>A Quintana · Precios</h1>
+      </div>
+
+      <div class="top-actions">
+        <a routerLink="/carta" class="btn-ver-carta" title="Ver carta pública"><img src="/images/ojo.png" alt="" aria-hidden="true" class="ojo" /></a>
+        <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="tabActiva() === 'pizzas'"
+        (click)="tabActiva.set('pizzas')">
+        Pizzas
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="tabActiva() === 'bebidas'"
+        (click)="tabActiva.set('bebidas')">
+        Bebidas
+      </button>
+    </div>
+
+    @if (mensajeEstado()) {
+      <p class="toast-ok">{{ mensajeEstado() }}</p>
+    }
+  </header>
+
+  <main class="edit-list">
+    @for (item of listaVisible(); track item.id) {
+      <article class="edit-card" [class.paused]="item.disponible === false">
+        <div class="edit-head">
+          <h3>{{ item.nombre }}</h3>
+          <button
+            type="button"
+            class="status-pill"
+            [class.off]="item.disponible === false"
+            (click)="toggleDisponible(item.id)">
+            {{ item.disponible === false ? '● Pausada' : '● Disponible' }}
+          </button>
+        </div>
+
+        <p class="edit-desc">{{ item.descripcion }}</p>
+
+        @if (item.categoria === 'pizzas') {
+          <div class="price-grid">
+            <label class="price-box">
+              <span>Individual (€)</span>
+              <input
+                type="number"
+                step="0.10"
+                min="0"
+                [value]="item.precios.individual"
+                (input)="actualizarPrecio(item.id, 'individual', $event)" />
+            </label>
+
+            <label class="price-box">
+              <span>Familiar (€)</span>
+              <input
+                type="number"
+                step="0.10"
+                min="0"
+                [value]="item.precios.familiar"
+                (input)="actualizarPrecio(item.id, 'familiar', $event)" />
+            </label>
+          </div>
+        } @else {
+          <div class="price-grid">
+            <label class="price-box">
+              <span>Precio unidad (€)</span>
+              <input
+                type="number"
+                step="0.10"
+                min="0"
+                [value]="item.precios.unico"
+                (input)="actualizarPrecio(item.id, 'unico', $event)" />
+            </label>
+          </div>
+        }
+      </article>
+    }
+  </main>
+
+  @if (hayCambios()) {
+    <div class="save-bar">
+      <span class="save-text">Tienes cambios sin guardar</span>
+      <div class="save-actions">
+        <button type="button" class="btn-undo" [disabled]="guardando()" (click)="deshacer()">
+          Deshacer
+        </button>
+        <button type="button" class="btn-save" [disabled]="guardando()" (click)="guardar()">
+          {{ guardando() ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

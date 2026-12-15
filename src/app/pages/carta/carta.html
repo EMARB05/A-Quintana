@@ -1,1 +1,149 @@
-<p>carta works!</p>
+<div class="carta-screen">
+  <header class="carta-header">
+    <div class="carta-top">
+      <h1 class="carta-title">La carta</h1>
+      <button type="button" class="hamburger-btn" (click)="menuAbierto.set(true)" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <p class="carta-subtitle">
+      Elige tu pizza favorita y pídela directamente por WhatsApp para recoger en local.
+    </p>
+
+    <div class="cat-tabs">
+      <button
+        type="button"
+        class="cat-tab"
+        [class.active]="menuService.categoriaActiva() === 'pizzas'"
+        (click)="menuService.categoriaActiva.set('pizzas')">
+        Pizzas
+      </button>
+      <button
+        type="button"
+        class="cat-tab"
+        [class.active]="menuService.categoriaActiva() === 'bebidas'"
+        (click)="menuService.categoriaActiva.set('bebidas')">
+        Bebidas
+      </button>
+    </div>
+
+    <div class="filters-row">
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Buscar pizza o ingrediente (ej. pulpo, jamón)..."
+        [value]="menuService.textoBusqueda()"
+        (input)="onBuscar($event)" />
+
+      @if (menuService.categoriaActiva() === 'pizzas') {
+        <div class="subchips">
+          @for (sub of subcategorias; track sub.id) {
+            <button
+              type="button"
+              class="chip"
+              [class.active]="menuService.subcategoriaActiva() === sub.id"
+              (click)="menuService.subcategoriaActiva.set(sub.id)">
+              {{ sub.label }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </header>
+
+  <img
+    src="/images/chefPizza.png"
+    alt=""
+    aria-hidden="true"
+    class="chef-peek animate-chef-jump" />
+
+  <main class="menu-list">
+    @for (prod of menuService.productosFiltrados(); track prod.id) {
+      <article class="pizza-card">
+        <div class="card-top">
+          <h3>{{ prod.nombre }}</h3>
+          <span class="card-price">{{ precioMostrado(prod) | number:'1.2-2' }} €</span>
+        </div>
+
+        <p class="card-desc">{{ prod.descripcion }}</p>
+
+        @if (prod.categoria === 'pizzas') {
+          <div class="size-selector">
+            <button
+              type="button"
+              class="size-pill"
+              [class.selected]="tamanoActual(prod) === 'individual'"
+              (click)="seleccionarTamano(prod.id, 'individual')">
+              Individual {{ prod.precios.individual | number:'1.2-2' }}€
+            </button>
+            <button
+              type="button"
+              class="size-pill"
+              [class.selected]="tamanoActual(prod) === 'familiar'"
+              (click)="seleccionarTamano(prod.id, 'familiar')">
+              Familiar {{ prod.precios.familiar | number:'1.2-2' }}€
+            </button>
+          </div>
+        }
+
+        <div class="card-actions">
+          <span class="size-hint">
+            @if (prod.categoria === 'pizzas') {
+              Tamaño: <strong>{{ tamanoActual(prod) }}</strong>
+            } @else {
+              Unidad
+            }
+          </span>
+
+          @if (cantidadEnCarrito(prod) === 0) {
+            <button type="button" class="btn-pedir" (click)="agregar(prod)">
+              <img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" />  Pedir
+            </button>
+          } @else {
+            <div class="qty-control">
+              <button type="button" (click)="restar(prod)">-</button>
+              <span>{{ cantidadEnCarrito(prod) }}</span>
+              <button type="button" (click)="sumar(prod)">+</button>
+            </div>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="empty-msg">No hay resultados con ese filtro.</p>
+    }
+  </main>
+
+  @if (cartService.totalItems() > 0) {
+    <div class="cart-bar">
+      <span class="cart-summary">
+        {{ cartService.totalItems() }} Productos · {{ cartService.subtotal() | number:'1.2-2' }}€
+      </span>
+      <button type="button" class="btn-enviar-bar" (click)="carritoAbierto.set(true)">
+        Enviar Pedido
+      </button>
+    </div>
+  }
+
+  @if (menuAbierto()) {
+    <div class="drawer-backdrop" (click)="menuAbierto.set(false)">
+      <nav class="drawer" (click)="$event.stopPropagation()">
+        <button type="button" class="close-btn" (click)="menuAbierto.set(false)">✕</button>
+        <a routerLink="/" (click)="menuAbierto.set(false)">Inicio</a>
+        <a routerLink="/carta" (click)="menuAbierto.set(false)">La Carta</a>
+        <button type="button" (click)="menuAbierto.set(false); reservaAbierta.set(true)">
+          Reservar mesa
+        </button>
+        <a routerLink="/ubicacion" (click)="menuAbierto.set(false)">Contactanos</a>
+      </nav>
+    </div>
+  }
+
+  @if (carritoAbierto()) {
+    <app-cart-modal (cerrar)="carritoAbierto.set(false)" />
+  }
+
+  @if (reservaAbierta()) {
+    <app-reserva-modal (cerrar)="reservaAbierta.set(false)" />
+  }
+</div>

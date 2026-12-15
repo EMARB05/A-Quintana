@@ -7,6 +7,7 @@ export interface Producto {
   descripcion: string;
   categoria: 'pizzas' | 'bebidas';
   subcategoria?: Exclude<SubcategoriaPizza, 'todas'>;
+  disponible?: boolean;
   precios: {
     individual?: number;
     familiar?: number;

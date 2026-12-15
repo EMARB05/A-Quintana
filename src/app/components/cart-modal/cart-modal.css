@@ -1,0 +1,163 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+  border-radius: 22px 22px 0 0;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-header h2 {
+  color: var(--rojo-principal);
+  font-size: 1.35rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--texto-oscuro);
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 12px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-size {
+  font-size: 0.82rem;
+  color: #666;
+  text-transform: capitalize;
+}
+
+.item-unit {
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--verde-whatsapp);
+  color: var(--blanco);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 700;
+}
+
+.qty-box button {
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 1.1rem;
+}
+
+.total-row strong {
+  color: var(--rojo-principal);
+  font-size: 1.25rem;
+}
+
+.pedido-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 13px;
+  background: var(--crema-input);
+  color: var(--texto-oscuro);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.error {
+  color: var(--rojo-principal);
+  font-size: 0.78rem;
+}
+
+.btn-wa-submit {
+ display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  gap: 8px;
+  min-width: 108px; /* súbelo a 116px si aún lo ves justo */
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--verde-whatsapp);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.btn-wa-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/*ESTILOS DE IMAGENES*/
+.wa-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}

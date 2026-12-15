@@ -1,0 +1,68 @@
+<div class="ubicacion-screen">
+  <header class="ubicacion-header">
+    <a routerLink="/carta" class="back-link">← La carta</a>
+    <p class="eyebrow">Te esperamos en</p>
+    <h1 class="city-title">Ordes</h1>
+  </header>
+
+  <main class="info-cards">
+    <section class="info-card">
+      <span class="icon" aria-hidden="true"><img src="/images/ubicacion.png" alt="" aria-hidden="true" class="icono" />  </span>
+      <div>
+        <h2>DIRECCIÓN</h2>
+        <p>Rúa da Canteira, 19, 15680 Ordes, A Coruña</p>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <span class="icon" aria-hidden="true"><img src="/images/reloj.png" alt="" aria-hidden="true" class="icono" />  </span>
+      <div>
+        <h2>HORARIO</h2>
+        <p>
+          Miércoles a viernes de 11:00 a 16:00 y de 19:00 a 23:00;
+          sábados y domingos de 12:00 a 16:00 y de 19:00 a 23:00
+        </p>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <span class="icon" aria-hidden="true"><img src="/images/whatsapp-negro.png" alt="" aria-hidden="true" class="icono" />  </span>
+      <div>
+        <h2>WHATSAPP</h2>
+        <a class="phone-link" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+          +34 600 64 18 63
+        </a>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <span class="icon" aria-hidden="true">❤️</span>
+      <div>
+        <h2>SÍGUENOS</h2>
+        <div class="social-pills">
+          <a href="https://www.instagram.com/quintanapizzeriaa/" target="_blank" rel="noopener noreferrer" class="social-pill">
+            
+          <img src="/images/instagram.png" alt="" aria-hidden="true" class="icono" /><p>  Instagram</p>
+          </a>
+          <a href="https://www.facebook.com/PizzeriaAQuintana" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <img src="/images/facebook.png" alt="" aria-hidden="true" class="icono" /><p>Facebook
+          </p></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-stack">
+      <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer" class="btn-maps">
+      <img src="/images/ubicacion.png" alt="" aria-hidden="true" class="icono" /> <p>  Cómo llegar</p>
+      </a>
+
+      <button type="button" class="btn-reserve" (click)="reservaAbierta.set(true)">
+      <img src="/images/cita.png" alt="" aria-hidden="true" class="icono" /> <p>   Reserva con nosotros</p>
+      </button>
+    </div>
+  </main>
+
+  @if (reservaAbierta()) {
+    <app-reserva-modal (cerrar)="reservaAbierta.set(false)" />
+  }
+</div>

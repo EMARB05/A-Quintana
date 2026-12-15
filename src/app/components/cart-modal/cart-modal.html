@@ -1,1 +1,64 @@
-<p>cart-modal works!</p>
+<div class="modal-backdrop" (click)="cerrar.emit()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Tu pedido</h2>
+      <button type="button" class="close-btn" (click)="cerrar.emit()" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="items-list">
+      @for (item of cartService.items(); track item.key) {
+        <div class="item-row">
+          <div class="item-info">
+            <strong>{{ item.nombre }}</strong>
+            @if (item.tamano) {
+              <span class="item-size"> · {{ item.tamano }}</span>
+            }
+            <div class="item-unit">
+              {{ (item.precioUnitario * item.cantidad) | number:'1.2-2' }}€
+            </div>
+          </div>
+
+          <div class="qty-box">
+            <button type="button" (click)="cartService.decrementar(item.key)">-</button>
+            <span>{{ item.cantidad }}</span>
+            <button type="button" (click)="cartService.incrementar(item.key)">+</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty">Tu carrito está vacío.</p>
+      }
+    </div>
+
+    <div class="total-row">
+      <span>Total</span>
+      <strong>{{ cartService.subtotal() | number:'1.2-2' }}€</strong>
+    </div>
+
+    <form class="pedido-form" [formGroup]="form" (ngSubmit)="enviarPedido()">
+      <label class="field">
+        <span>Tu nombre</span>
+        <input type="text" formControlName="nombre" placeholder="Marcos Rodríguez" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <small class="error">Escribe tu nombre para el pedido.</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Modalidad</span>
+        <select formControlName="tipoEntrega">
+          <option value="recoger">Recoger en local</option>
+          <option value="local">Consumir en local</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>¿Alguna indicación? (Opcional)</span>
+        <textarea rows="2" formControlName="indicaciones" placeholder="Sin cebolla, bien hecha..."></textarea>
+      </label>
+
+      <button type="submit" class="btn-wa-submit" [disabled]="cartService.items().length === 0">
+       <img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" /> Enviar por WhatsApp
+      </button>
+    </form>
+  </div>
+</div>

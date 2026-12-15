@@ -1,1 +1,54 @@
-<p>reserva-modal works!</p>
+<div class="modal-backdrop" (click)="cerrar.emit()">
+  <div class="modal-panel" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Reserva tu mesa</h2>
+      <button type="button" class="close-btn" (click)="cerrar.emit()" aria-label="Cerrar">✕</button>
+    </div>
+
+    <p class="schedule-note">
+      Te confirmamos por WhatsApp. Atendemos de miércoles a viernes de 11:00 a 16:00 y de 19:00 a 23:00; sábados y domingos de 12:00 a 16:00 y de 19:00 a 23:00.
+    </p>
+
+    <form class="reserva-form" [formGroup]="form" (ngSubmit)="enviarReserva()">
+      <label class="field">
+        <span>¿A nombre de quién?</span>
+        <input type="text" formControlName="nombre" placeholder="Marcos Rodríguez" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <small class="error">Indica un nombre para la reserva.</small>
+        }
+      </label>
+
+      <label class="field">
+  <span>Día</span>
+  <input
+    type="date"
+    formControlName="dia"
+    [min]="fechaMinima" />
+
+  @if (form.controls.dia.touched && form.controls.dia.errors?.['diaCerrado']) {
+    <small class="error">Los lunes y martes estamos cerrados. Elige de miércoles a domingo.</small>
+  }
+</label>
+
+      <label class="field">
+        <span>Hora</span>
+        <select formControlName="hora">
+          @for (h of horasDisponibles; track h) {
+            <option [value]="h">{{ h }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="personas-row">
+        <span>Personas</span>
+        <div class="stepper">
+          <button type="button" (click)="cambiarPersonas(-1)">-</button>
+          <strong>{{ personas() }}</strong>
+          <button type="button" (click)="cambiarPersonas(1)">+</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-reserva"><img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" /> <p>Enviar reserva</p></button>
+    </form>
+  </div>
+</div>

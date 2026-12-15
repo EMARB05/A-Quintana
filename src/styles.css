@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --rojo-principal: #c61a14;
+  --coral-fondo: #eb5746;
+  --rojo-oscuro: #9a0d08;
+  --verde-whatsapp: #186b28;
+  --amarillo-barra: #f7b144;
+  --crema-input: #f7e8e6;
+  --blanco: #ffffff;
+  --texto-oscuro: #1f1f1f;
+  --fuente-logo: 'Pacifico', cursive;
+  --fuente-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--rojo-principal);
+  color: var(--blanco);
+  -webkit-font-smoothing: antialiased;
+}

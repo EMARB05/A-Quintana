@@ -1,4 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { doc, onSnapshot, setDoc } from 'firebase/firestore';
+import { db } from '../firebase.config';
 import { MENU_DATA } from '../data/menu.data';
 import { Producto, SubcategoriaPizza } from '../models/producto.model';
 
@@ -8,6 +10,10 @@ import { Producto, SubcategoriaPizza } from '../models/producto.model';
 export class MenuService {
   // Lista completa inmutable
   private readonly productos = signal<Producto[]>(MENU_DATA);
+  private readonly menuDocRef = doc(db, 'configuracion', 'menu');
+  //nueva variables
+  readonly todosLosProductos = this.productos.asReadonly();
+  readonly cargando = signal<boolean>(true);
 
   // Estados de filtrado
   readonly categoriaActiva = signal<'pizzas' | 'bebidas'>('pizzas');
@@ -39,6 +45,34 @@ export class MenuService {
       return true;
     });
   });
+
+  constructor() {
+    // Escucha cambios en tiempo real desde Firestore
+    onSnapshot(
+      this.menuDocRef,
+      snapshot => {
+        if (snapshot.exists()) {
+          const data = snapshot.data();
+          if (Array.isArray(data['productos']) && data['productos'].length > 0) {
+            this.productos.set(data['productos'] as Producto[]);
+          }
+        }
+        this.cargando.set(false);
+      },
+      () => {
+        // Si falla la red, mantiene MENU_DATA por defecto
+        this.cargando.set(false);
+      }
+    );
+  }
+
+  async guardarCambios(actualizados: Producto[]): Promise<void> {
+    await setDoc(this.menuDocRef, {
+      productos: actualizados,
+      actualizadoEn: new Date().toISOString()
+    });
+    this.productos.set(actualizados);
+  }
 
   // Helper para que buscar "jamon" encuentre "Jamón"
   private normalizar(texto: string): string {

@@ -1,0 +1,29 @@
+<div class="login-screen">
+  <div class="login-card">
+    <a routerLink="/" class="back-link">← Volver a la web</a>
+    <h1>Panel del Dueño</h1>
+    <p>Introduce tu correo y contraseña de <strong>A Quintana</strong> para editar precios y disponibilidad.</p>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()" class="login-form">
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Correo del administrador"
+        autocomplete="email" />
+
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Contraseña"
+        autocomplete="current-password" />
+
+      @if (errorLogin()) {
+        <small class="error">{{ errorLogin() }}</small>
+      }
+
+      <button type="submit" class="btn-login" [disabled]="cargando()">
+        {{ cargando() ? 'Entrando...' : 'Entrar al panel' }}
+      </button>
+    </form>
+  </div>
+</div>

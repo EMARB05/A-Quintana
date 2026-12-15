@@ -1,1 +1,68 @@
-<p>home works!</p>
+<div class="home-screen home-screen--bg">
+    <!-- Barra superior con menú hamburguesa -->
+    <header class="top-bar">
+        <button type="button" class="hamburger-btn" aria-label="Abrir menú" (click)="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Menú desplegable lateral / superior -->
+    @if (menuAbierto()) {
+    <div class="nav-drawer-backdrop" (click)="toggleMenu()">
+        <nav class="nav-drawer" (click)="$event.stopPropagation()">
+            <button type="button" class="close-btn" (click)="toggleMenu()">✕</button>
+            <a routerLink="/" (click)="toggleMenu()">Inicio</a>
+            <a routerLink="/carta" (click)="toggleMenu()">La Carta</a>
+            <a routerLink="/ubicacion" (click)="menuAbierto.set(false)">Contactanos</a>
+            <button type="button" class="drawer-link" (click)="abrirReserva()">Reservar mesa</button>
+            <hr class="drawer-divider" />
+            <a routerLink="/admin" class="drawer-admin-link" (click)="toggleMenu()">
+    🔒 Acceso dueño
+  </a>
+            
+        </nav>
+    </div>
+    }
+
+    <!-- Bloque central con animaciones de entrada -->
+    <main class="hero-content hero-content--overlay">
+        <div class="brand-wrapper">
+            <div class="brand-lockup">
+                <h1 class="brand-title animate-title">
+                    <span class="brand-a">A</span>
+                    <span class="brand-name">Quintana</span>
+                </h1>
+
+                <img src="/images/chefPizza.png" alt="Mascota chef pizza de A Quintana"
+                    class="mascot-img animate-mascot" />
+            </div><br>
+
+            <p class="brand-slogan animate-slogan">
+                El auténtico sabor de la pizza
+            </p>
+            <div class="slogan-underline animate-slogan" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-image-box animate-image">
+          
+        </div>
+
+        <!-- Botones principales de tu diseño -->
+        <div class="cta-group animate-buttons">
+            <button type="button" class="btn-whatsapp" (click)="hablarPorWhatsapp()">
+                <img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" /> Habla con nosotros
+            </button>
+
+            <a routerLink="/carta" class="btn-carta">
+                Ver la carta
+            </a>
+        </div>
+    </main>
+
+    <!-- Modal de reserva de mesa -->
+    @if (reservaAbierta()) {
+    <app-reserva-modal (cerrar)="reservaAbierta.set(false)" />
+    }
+</div>

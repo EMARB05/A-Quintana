@@ -1,0 +1,331 @@
+.home-screen {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--rojo-principal);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Botón hamburguesa */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 22px 10px;
+}
+
+.hamburger-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 26px;
+  height: 2.5px;
+  background-color: var(--blanco);
+  border-radius: 2px;
+}
+
+/* Drawer de navegación */
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-drawer {
+  width: 250px;
+  background: var(--rojo-oscuro);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: slideLeft 0.25s ease-out;
+}
+
+.close-btn {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.nav-drawer a,
+.drawer-link {
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+/* Marca y eslogan */
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 36px;
+}
+.hero-content--overlay {
+  justify-content: space-between;
+  padding-top: 8px;
+  padding-bottom: 28px;
+}
+
+.brand-wrapper {
+  text-align: center;
+  padding: 10px 20px 22px;
+}
+
+.brand-title {
+  font-family: var(--fuente-logo);
+  font-weight: 400;
+  color: var(--blanco);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  -webkit-text-stroke: 2px rgba(90, 6, 3, 0.45);
+  paint-order: stroke fill;
+}
+
+.brand-lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.brand-a {
+  font-size: 2.7rem;
+  line-height: 0.95;
+  align-self: flex-start;
+  margin-left: 10%;
+}
+
+.brand-name {
+  font-size: 3.25rem;
+  line-height: 1.05;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.mascot-img {
+  position: absolute;
+  top: -12px;
+  right: 2%;
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes mascotPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.82) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-mascot {
+  animation: mascotPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mascot {
+    animation: none;
+  }
+}
+
+.brand-title span:first-child {
+  align-self: flex-start;
+  margin-left: 18%;
+  font-size: 2.6rem;
+}
+
+.brand-slogan {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  opacity: 0.96;
+}
+
+.slogan-underline {
+  width: 170px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--amarillo-barra), transparent);
+}
+
+/* Imagen central */
+.hero-image-box {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.hero-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-screen--bg {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(120, 8, 5, 0.88) 0%,
+      rgba(120, 8, 5, 0.35) 38%,
+      rgba(120, 8, 5, 0.12) 68%,
+      rgba(154, 13, 8, 0.92) 100%
+    ),
+    url('/images/home-bg.png') center / cover no-repeat;
+}
+
+/* Botones inferiores */
+.cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 18px 0;
+}
+
+.btn-whatsapp,
+.btn-carta {
+  border: none;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease;
+}
+
+.btn-whatsapp {
+  background-color: var(--verde-whatsapp);
+  color: var(--blanco);
+}
+
+.btn-carta {
+  background-color: var(--rojo-oscuro);
+  color: var(--blanco);
+}
+
+.btn-whatsapp:active,
+.btn-carta:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   ANIMACIONES DE ENTRADA ESCALONADAS
+   ========================================= */
+@keyframes titleEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-title {
+  animation: titleEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slogan {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.animate-image {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.animate-buttons {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-title,
+  .animate-slogan,
+  .animate-image,
+  .animate-buttons {
+    animation: none;
+  }
+}
+
+.drawer-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  margin: auto 0 6px;
+}
+
+.drawer-admin-link {
+  font-size: 0.85rem;
+  opacity: 0.82;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-admin-link:hover {
+  opacity: 1;
+}
+/*ESTILOS DE IMAGENES*/
+.wa-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
