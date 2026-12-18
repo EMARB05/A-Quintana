@@ -27,6 +27,8 @@ export class MenuService {
     const query = this.normalizar(this.textoBusqueda());
 
     return this.productos().filter(prod => {
+      // 0. Ocultar productos marcados explícitamente como no disponibles
+      if (prod.disponible === false) return false;
       // 1. Filtrar por categoría principal (pizzas / bebidas)
       if (prod.categoria !== cat) return false;
 
