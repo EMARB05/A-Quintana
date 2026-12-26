@@ -6,6 +6,7 @@ export const MENU_DATA: Producto[] = [
     id: 'pulpo',
     nombre: 'Pulpo',
     descripcion: 'Mozzarella, pulpo, tomate, aceitunas, orégano (pimentón picante).',
+    imagenUrl: '/images/pizza.png',
     categoria: 'pizzas',
     subcategoria: 'mar',
     precios: { familiar: 26.00, individual: 16.50 }
@@ -16,12 +17,14 @@ export const MENU_DATA: Producto[] = [
     descripcion: 'Gambas, mejillones, berberechos, mozzarella, tomate, bonito, aceitunas y orégano.',
     categoria: 'pizzas',
     subcategoria: 'mar',
+    imagenUrl: '/images/pizza.png',
     precios: { familiar: 24.90, individual: 15.50 }
   },
   {
     id: 'de-gambas',
     nombre: 'De Gambas',
     descripcion: 'Gambas, mozzarella, tomate, aceitunas y orégano.',
+    imagenUrl: '/images/pizza.png',
     categoria: 'pizzas',
     subcategoria: 'mar',
     precios: { familiar: 23.90, individual: 15.50 }
@@ -184,5 +187,181 @@ export const MENU_DATA: Producto[] = [
     descripcion: 'Botella de agua fría.',
     categoria: 'bebidas',
     precios: { unico: 1.80 }
+  },
+  // --- PASTAS (ESPAGUETIS) ---
+  {
+    id: 'spaghetti-a-quintana',
+    nombre: 'Spaghetti A Quintana',
+    descripcion: 'Gambas, nata y salsa de tomate.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-a-quintana.webp',
+    disponible: true,
+    precios: { unico: 14.50 }
+  },
+  {
+    id: 'spaghetti-con-champinones',
+    nombre: 'Spaghetti con champiñones',
+    descripcion: 'Champiñones y salsa de tomate.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-con-champinones.webp',
+    disponible: true,
+    precios: { unico: 13.00 }
+  },
+  {
+    id: 'spaghetti-a-la-marinera',
+    nombre: 'Spaghetti a la marinera',
+    descripcion: 'Gambas, mejillones, almejas, calamares y salsa de tomate.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-a-la-marinera.webp',
+    disponible: true,
+    precios: { unico: 16.90 }
+  },
+  {
+    id: 'spaghetti-a-la-bolognese',
+    nombre: 'Spaghetti a la bolognese',
+    descripcion: 'Carne picada y salsa de tomate.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-a-la-bolognese.webp',
+    disponible: true,
+    precios: { unico: 13.50 }
+  },
+  {
+    id: 'spaghetti-al-olio',
+    nombre: 'Spaghetti al olio',
+    descripcion: 'Aceite de oliva y ajo.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-al-olio.webp',
+    disponible: true,
+    precios: { unico: 12.00 }
+  },
+  {
+    id: 'spaghetti-carbonara',
+    nombre: 'Spaghetti carbonara',
+    descripcion: 'Panceta, nata y yema de huevo.',
+    categoria: 'espaguetis',
+    imagenUrl: '/images/carta/spaghetti-carbonara.webp',
+    disponible: true,
+    precios: { unico: 14.00 }
+  },
+
+  // --- TALLARINES ---
+  {
+    id: 'tallarines-a-la-bolognese',
+    nombre: 'Tallarines a la bolognese',
+    descripcion: 'Carne picada y salsa de tomate.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-a-la-bolognese.webp',
+    disponible: true,
+    precios: { unico: 13.90 }
+  },
+  {
+    id: 'tallarines-a-la-carbonara',
+    nombre: 'Tallarines a la carbonara',
+    descripcion: 'Panceta, nata y yema de huevo.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-a-la-carbonara.webp',
+    disponible: true,
+    precios: { unico: 14.50 }
+  },
+  {
+    id: 'tallarines-a-la-marinera',
+    nombre: 'Tallarines a la marinera',
+    descripcion: 'Gambas, mejillones, almejas, calamares y salsa de tomate.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-a-la-marinera.webp',
+    disponible: true,
+    precios: { unico: 17.50 }
+  },
+  {
+    id: 'tallarines-al-olio',
+    nombre: 'Tallarines al olio',
+    descripcion: 'Aceite de oliva y ajo.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-al-olio.webp',
+    disponible: true,
+    precios: { unico: 12.50 }
+  },
+  {
+    id: 'tallarines-con-champinones',
+    nombre: 'Tallarines con champiñones',
+    descripcion: 'Champiñones y salsa de tomate.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-con-champinones.webp',
+    disponible: true,
+    precios: { unico: 13.50 }
+  },
+  {
+    id: 'tallarines-a-quintana',
+    nombre: 'Tallarines A Quintana',
+    descripcion: 'Gambas, nata y salsa de tomate.',
+    categoria: 'tallarines',
+    imagenUrl: '/images/carta/tallarines-a-quintana.webp',
+    disponible: true,
+    precios: { unico: 15.50 }
+  },
+
+  // --- CARNES (y lasaña encajada en el modelo actual) ---
+  {
+    id: 'lasana-de-carne',
+    nombre: 'Lasaña de carne',
+    descripcion: 'Salsa de tomate y salsa bechamel.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/lasana-de-carne.webp',
+    disponible: true,
+    precios: { unico: 13.50 }
+  },
+  {
+    id: 'milanesa-de-ternera-con-patatas',
+    nombre: 'Milanesa de ternera con patatas',
+    descripcion: 'Milanesa de ternera acompañada de patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/milanesa-de-ternera-con-patatas.webp',
+    disponible: true,
+    precios: { unico: 13.50 }
+  },
+  {
+    id: 'milanesa-ternera-napolitana-champinones',
+    nombre: 'Milanesa de ternera      a la napolitana',
+    descripcion: 'Salsa de tomate, queso y salsa de champiñones con patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/milanesa-ternera-napolitana-champinones.webp',
+    disponible: true,
+    precios: { unico: 15.50 }
+  },
+  {
+    id: 'milanesa-de-pollo-con-patatas',
+    nombre: 'Milanesa de pollo',
+    descripcion: 'Milanesa de pollo acompañada de patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/milanesa-de-pollo-con-patatas.webp',
+    disponible: true,
+    precios: { unico: 12.90 }
+  },
+  {
+    id: 'milanesa-pollo-napolitana-champinones',
+    nombre: 'Milanesa de pollo a la napolitana',
+    descripcion: 'Salsa de tomate, queso y salsa de champiñones con patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/milanesa-pollo-napolitana-champinones.webp',
+    disponible: true,
+    precios: { unico: 15.50 }
+  },
+  {
+    id: 'pollo-al-ajillo-con-patatas',
+    nombre: 'Pollo al ajillo con patatas',
+    descripcion: 'Pollo al ajillo acompañado de patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/pollo-al-ajillo-con-patatas.webp',
+    disponible: true,
+    precios: { unico: 15.00 }
+  },
+  {
+    id: 'escalope-limon-champinones-patatas',
+    nombre: 'Escalope con salsa de limón',
+    descripcion: 'Escalope con salsa de limón y champiñones acompañado de patatas.',
+    categoria: 'carnes',
+    imagenUrl: '/images/carta/escalope-limon-champinones-patatas.webp',
+    disponible: true,
+    precios: { unico: 15.90 }
   }
-];
+]

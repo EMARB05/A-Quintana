@@ -81,11 +81,13 @@ export class CartService {
   }
 
   private obtenerPrecio(producto: Producto, tamano?: TamanoPizza): number | undefined {
-    if (producto.categoria === 'bebidas') {
-      return producto.precios.unico;
+    if (tamano === 'familiar') {
+      return producto.precios?.familiar ?? producto.precios?.unico;
     }
-    if (tamano === 'familiar') return producto.precios.familiar;
-    return producto.precios.individual;
+    if (tamano === 'individual') {
+      return producto.precios?.individual ?? producto.precios?.unico;
+    }
+    return producto.precios?.unico ?? producto.precios?.individual ?? producto.precios?.familiar;
   }
 
   private cargarDesdeStorage(): CartItem[] {

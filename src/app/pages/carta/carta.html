@@ -8,35 +8,31 @@
     </div>
 
     <p class="carta-subtitle">
-      Elige tu pizza favorita y pídela directamente por WhatsApp para recoger en local.
+      Elige tu plato favorito y pídelo directamente por WhatsApp para recoger en el local.
     </p>
 
-    <div class="cat-tabs">
-      <button
-        type="button"
-        class="cat-tab"
-        [class.active]="menuService.categoriaActiva() === 'pizzas'"
-        (click)="menuService.categoriaActiva.set('pizzas')">
-        Pizzas
-      </button>
-      <button
-        type="button"
-        class="cat-tab"
-        [class.active]="menuService.categoriaActiva() === 'bebidas'"
-        (click)="menuService.categoriaActiva.set('bebidas')">
-        Bebidas
-      </button>
+    <div class="cat-tabs" role="tablist" aria-label="Categorías de la carta">
+      @for (cat of categorias; track cat.id) {
+        <button
+          type="button"
+          role="tab"
+          class="cat-tab"
+          [class.active]="menuService.categoriaActiva() === cat.id"
+          (click)="seleccionarCategoria(cat.id)">
+          {{ cat.label }}
+        </button>
+      }
     </div>
 
     <div class="filters-row">
       <input
         type="search"
         class="search-input"
-        placeholder="Buscar pizza o ingrediente (ej. pulpo, jamón)..."
+        placeholder="Buscar plato o ingrediente (ej. pulpo, boloñesa, tiramisú)..."
         [value]="menuService.textoBusqueda()"
         (input)="onBuscar($event)" />
 
-      @if (menuService.categoriaActiva() === 'pizzas') {
+      @if (menuService.categoriaActiva() === 'pizzas' && subcategorias.length > 0) {
         <div class="subchips">
           @for (sub of subcategorias; track sub.id) {
             <button
@@ -52,11 +48,7 @@
     </div>
   </header>
 
-  <img
-    src="/images/chefPizza.png"
-    alt=""
-    aria-hidden="true"
-    class="chef-peek animate-chef-jump" />
+
 
   <main class="menu-list">
     @for (prod of menuService.productosFiltrados(); track prod.id) {
@@ -66,45 +58,56 @@
           <span class="card-price">{{ precioMostrado(prod) | number:'1.2-2' }} €</span>
         </div>
 
-        <p class="card-desc">{{ prod.descripcion }}</p>
+        <div class="card-body">
+          <button
+            type="button"
+            class="thumb-btn"
+            (click)="abrirImagen(prod)"
+            [attr.aria-label]="'Ver foto de ' + prod.nombre">
+            <img
+              [src]="prod.imagenUrl"
+              [alt]="prod.nombre"
+              class="card-thumb"
+              loading="lazy"
+              (error)="onImgError($event)" />
+            <span class="zoom-badge" aria-hidden="true">
+              <img src="/images/zoom.png" alt="" aria-hidden="true" class="wa-icon" /> </span>
+          </button>
 
-        @if (prod.categoria === 'pizzas') {
-          <div class="size-selector">
-            <button
-              type="button"
-              class="size-pill"
-              [class.selected]="tamanoActual(prod) === 'individual'"
-              (click)="seleccionarTamano(prod.id, 'individual')">
-              Individual {{ prod.precios.individual | number:'1.2-2' }}€
-            </button>
-            <button
-              type="button"
-              class="size-pill"
-              [class.selected]="tamanoActual(prod) === 'familiar'"
-              (click)="seleccionarTamano(prod.id, 'familiar')">
-              Familiar {{ prod.precios.familiar | number:'1.2-2' }}€
-            </button>
-          </div>
-        }
+          <p class="card-desc">{{ prod.descripcion }}</p>
+        </div>
 
-        <div class="card-actions">
-          <span class="size-hint">
-            @if (prod.categoria === 'pizzas') {
-              Tamaño: <strong>{{ tamanoActual(prod) }}</strong>
-            } @else {
-              Unidad
-            }
-          </span>
+       <div class="card-footer-row">
+          @if (prod.categoria === 'pizzas') {
+            <div class="size-selector">
+              <button
+                type="button"
+                class="size-pill"
+                [class.selected]="tamanoActual(prod) === 'individual'"
+                (click)="seleccionarTamano(prod.id, 'individual')">
+                Ind. {{ prod.precios.individual | number:'1.2-2' }}€
+              </button>
+              <button
+                type="button"
+                class="size-pill"
+                [class.selected]="tamanoActual(prod) === 'familiar'"
+                (click)="seleccionarTamano(prod.id, 'familiar')">
+                Fam. {{ prod.precios.familiar | number:'1.2-2' }}€
+              </button>
+            </div>
+          } @else {
+            <span class="size-hint">Unidad</span>
+          }
 
           @if (cantidadEnCarrito(prod) === 0) {
             <button type="button" class="btn-pedir" (click)="agregar(prod)">
-              <img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" />  Pedir
+              <img src="/images/whatsapp-blanco.png" alt="" aria-hidden="true" class="wa-icon" /> Pedir
             </button>
           } @else {
             <div class="qty-control">
-              <button type="button" (click)="restar(prod)">-</button>
+              <button type="button" (click)="restar(prod)" aria-label="Quitar uno">−</button>
               <span>{{ cantidadEnCarrito(prod) }}</span>
-              <button type="button" (click)="sumar(prod)">+</button>
+              <button type="button" (click)="sumar(prod)" aria-label="Añadir uno">+</button>
             </div>
           }
         </div>
@@ -120,8 +123,24 @@
         {{ cartService.totalItems() }} Productos · {{ cartService.subtotal() | number:'1.2-2' }}€
       </span>
       <button type="button" class="btn-enviar-bar" (click)="carritoAbierto.set(true)">
-        Enviar Pedido
+        Ver pedido
       </button>
+    </div>
+  }
+
+  @if (productoImagenActiva(); as prodImg) {
+    <div class="lightbox-backdrop" (click)="cerrarImagen()">
+      <div class="lightbox-card" (click)="$event.stopPropagation()">
+        <button type="button" class="close-btn" (click)="cerrarImagen()" aria-label="Cerrar foto">✕</button>
+        <img
+          [src]="prodImg.imagenUrl"
+          [alt]="prodImg.nombre"
+          class="lightbox-img" />
+        <div class="lightbox-info">
+          <h3>{{ prodImg.nombre }}</h3>
+          <p>{{ prodImg.descripcion }}</p>
+        </div>
+      </div>
     </div>
   }
 

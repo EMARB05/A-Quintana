@@ -5,7 +5,8 @@ export interface Producto {
   id: string;
   nombre: string;
   descripcion: string;
-  categoria: 'pizzas' | 'bebidas';
+  categoria: 'pizzas'| 'espaguetis' | 'tallarines' | 'carnes' | 'postres' | 'bebidas';
+  imagenUrl?: string | '/images/pizza.png';
   subcategoria?: Exclude<SubcategoriaPizza, 'todas'>;
   disponible?: boolean;
   precios: {
